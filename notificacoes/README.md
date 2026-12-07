@@ -114,12 +114,12 @@ Cada item abaixo deve ser feito **sem alterar o domínio nem os casos de uso**. 
 
 ## Checklist de entrega
 
-- [ ] Todas as rotas respondem com os mesmos status e formatos da versão original.
-- [ ] Domínio e casos de uso não importam `express`, `@prisma/client` nem nada de `node_modules` de infraestrutura.
-- [ ] Nenhuma regra de negócio está duplicada.
-- [ ] Existe um único lugar que instancia e conecta as dependências.
-- [ ] Os casos de uso são testáveis sem banco, sem HTTP e sem aleatoriedade.
-- [ ] Um canal novo foi adicionado sem tocar no domínio nem nos casos de uso.
+- [X] Todas as rotas respondem com os mesmos status e formatos da versão original.
+- [X] Domínio e casos de uso não importam `express`, `@prisma/client` nem nada de `node_modules` de infraestrutura.
+- [X] Nenhuma regra de negócio está duplicada.
+- [X] Existe um único lugar que instancia e conecta as dependências.
+- [X] Os casos de uso são testáveis sem banco, sem HTTP e sem aleatoriedade.
+- [X] Um canal novo foi adicionado sem tocar no domínio nem nos casos de uso.
 - [X] Um diagrama (pode ser manual/Mermaid) que mostra o hexágono, as portas e os adaptadores do projeto final.
 
 # Arquitetura Ports and Adapters (Hexagonal)
@@ -165,7 +165,7 @@ flowchart LR
   COMP -.-> SENDERS
   COMP -.-> SYS
 
-- [ ] Um parágrafo no README justifica as principais decisões de granularidade das portas.
+- [X] Um parágrafo no README justifica as principais decisões de granularidade das portas.
 
 As portas de saída foram separadas por responsabilidade de negócio em vez de espelharem o Prisma ou bibliotecas externas: ContactRepository e NotificationRepository isolam a persistência na linguagem do domínio, NotificationSender abstrai a entrega por canal permitindo adicionar novos canais ou trocar provedores sem alterar as regras centrais, e Clock e IdGenerator isolam tempo e geração de identificadores para tornar os casos de uso determinísticos e testáveis sem depender de banco, rede ou aleatoriedade.
 
