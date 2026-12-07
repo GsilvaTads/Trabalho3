@@ -1,0 +1,13 @@
+Teste ao rodar o arquivo etapa0.mjs executando node no terminal: 'node etapa0.mjs'
+
+=== Rate limit teste #1 (POST /notifications) -> HTTP 201 ===
+[{"id":6,"channel":"fake","subject":null,"message":"Teste limite 1","status":"SENT","attempts":1,"lastError":null,"providerId":"fake-09bebe1e-0258-4d47-9110-9f1dc6be76d8","createdAt":"2026-12-01T01:11:50.603Z","sentAt":"2026-12-01T01:11:50.607Z","contactId":1}]
+
+=== Rate limit teste #2 (POST /notifications) -> HTTP 201 ===
+[{"id":7,"channel":"fake","subject":null,"message":"Teste limite 2","status":"SENT","attempts":1,"lastError":null,"providerId":"fake-2a4679a0-5fef-4619-aea5-3aa0f73ecd50","createdAt":"2026-12-01T01:11:50.614Z","sentAt":"2026-12-01T01:11:50.617Z","contactId":1}]
+
+=== Rate limit teste #3 (POST /notifications) -> HTTP 429 ===
+{"error":"limite de 5 notificações por minuto para este contato"}
+
+=== Rate limit teste #4 (POST /notifications) -> HTTP 429 ===
+{"error":"limite de 5 notificações por minuto para este contato"}
